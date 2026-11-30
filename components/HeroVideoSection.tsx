@@ -4,10 +4,6 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Play,
-  Pause,
-  Volume2,
-  VolumeX,
   ArrowRight,
   CheckCircle2,
   Zap,
@@ -127,8 +123,6 @@ function getQuickRecommendation(query: string): QuickMatchResult {
 export default function HeroVideoSection() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
   const [videoFailed, setVideoFailed] = useState(false);
 
   // Quick Compatibility Bar (mirrors minimal redesign #track bar)
@@ -145,35 +139,11 @@ export default function HeroVideoSection() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video || videoFailed) return;
-    // Respect prefers-reduced-motion if set by the user's OS
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      video.pause();
-      return;
-    }
+    video.muted = true;
     video.play().catch(() => {
-      // Autoplay fallback handled smoothly by browser muted policy
+      // Autoplay handled natively by browser muted policy
     });
   }, [videoFailed]);
-
-  const togglePlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().then(() => setIsPlaying(true)).catch(() => {});
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const nextMuted = !isMuted;
-    video.muted = nextMuted;
-    setIsMuted(nextMuted);
-  };
 
   const handleQuickCheck = (e: React.FormEvent) => {
     e.preventDefault();
@@ -193,15 +163,13 @@ export default function HeroVideoSection() {
         {!videoFailed ? (
           <video
             ref={videoRef}
-            className="absolute inset-0 w-full h-full object-cover scale-[1.01]"
+            className="absolute inset-0 w-full h-full object-cover scale-[1.01] pointer-events-none"
             autoPlay
             loop
-            muted={isMuted}
+            muted
             playsInline
             preload="auto"
             poster="/images/ev-hero-lagos.jpg"
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
             onError={() => setVideoFailed(true)}
           >
             <source src={CLOUDINARY_MP4_URL} type="video/mp4" />
@@ -272,42 +240,6 @@ export default function HeroVideoSection() {
             </Link>
           </div>
         </div>
-
-        {/* Subtle Video Controls Tucked Bottom-Right */}
-        {!videoFailed && (
-          <div className="absolute bottom-6 right-6 z-20 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={togglePlay}
-              aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1220]/60 hover:bg-[#0B1220]/85 backdrop-blur-md text-white/90 hover:text-white text-[12px] font-medium px-3.5 py-2 border border-white/20 transition-colors cursor-pointer"
-            >
-              {isPlaying ? (
-                <>
-                  <Pause className="w-3.5 h-3.5" />
-                  <span>Pause</span>
-                </>
-              ) : (
-                <>
-                  <Play className="w-3.5 h-3.5" />
-                  <span>Play</span>
-                </>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={toggleMute}
-              aria-label={isMuted ? 'Unmute background video' : 'Mute background video'}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0B1220]/60 hover:bg-[#0B1220]/85 backdrop-blur-md text-white/90 hover:text-white border border-white/20 transition-colors cursor-pointer"
-            >
-              {isMuted ? (
-                <VolumeX className="w-4 h-4" />
-              ) : (
-                <Volume2 className="w-4 h-4" />
-              )}
-            </button>
-          </div>
-        )}
       </section>
 
       {/* Airy White Continuation: Animated Power Route Strip + Quick EV Compatibility Matcher */}
