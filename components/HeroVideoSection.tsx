@@ -160,9 +160,9 @@ export default function HeroVideoSection() {
 
   return (
     <div className="bg-white">
-      {/* Full-Bleed Cinematic EV Video Background Hero */}
-      <section className="relative w-full min-h-[78vh] sm:min-h-[82vh] max-h-[880px] flex items-center justify-center overflow-hidden bg-[#0B1220]">
-        {/* Looping Silent Background Video Layer (720p audio-stripped eco stream + 41KB exact first-frame poster) */}
+      {/* Full-Bleed Cinematic EV Video Background Hero — svh safe for mobile browsers */}
+      <section className="relative w-full min-h-[68svh] sm:min-h-[78svh] lg:min-h-[82svh] max-h-[860px] flex items-center justify-center overflow-hidden bg-[#0B1220]">
+        {/* Looping Silent Background Video Layer */}
         {!videoFailed ? (
           <video
             ref={videoRef}
@@ -187,9 +187,9 @@ export default function HeroVideoSection() {
           />
         )}
 
-        {/* Balanced dark editorial scrim so white minimal typography is effortless to read */}
+        {/* Balanced dark editorial scrim */}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#0B1220]/65 via-[#0B1220]/52 to-[#0B1220]/78"
+          className="absolute inset-0 bg-gradient-to-b from-[#0B1220]/68 via-[#0B1220]/54 to-[#0B1220]/80"
           aria-hidden="true"
         />
         <div
@@ -198,19 +198,19 @@ export default function HeroVideoSection() {
         />
 
         {/* Centered Minimal Redesign Hero Content */}
-        <div className="relative z-10 max-w-[1120px] mx-auto px-6 sm:px-8 py-24 sm:py-28 text-center">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#8BB4FF] mb-6">
+        <div className="relative z-10 w-full max-w-[1120px] mx-auto px-5 sm:px-8 py-16 sm:py-24 lg:py-28 text-center">
+          <p className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#8BB4FF] mb-4 sm:mb-6 leading-relaxed">
             Official Blaupunkt EV Distributor in Nigeria · Lagos · Abuja · Nationwide
           </p>
 
-          <h1 className="font-display text-[clamp(40px,6.1vw,80px)] font-bold leading-[1.03] tracking-[-0.035em] text-white mx-auto max-w-[960px]">
-            <span className="block min-h-[1.12em] text-[#6AA3FF] relative overflow-hidden">
+          <h1 className="font-display text-[clamp(32px,6vw,78px)] font-bold leading-[1.05] sm:leading-[1.03] tracking-[-0.03em] sm:tracking-[-0.035em] text-white mx-auto max-w-[960px]">
+            <span className="block min-h-[1.15em] text-[#6AA3FF] relative overflow-hidden">
               <AnimatePresence mode="wait">
                 <m.span
                   key={ROTATING_PHRASES[phraseIndex]}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -18 }}
+                  exit={{ opacity: 0, y: -16 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-block"
                 >
@@ -221,23 +221,23 @@ export default function HeroVideoSection() {
             <span className="block mt-1">made simple.</span>
           </h1>
 
-          <p className="mt-7 text-[18px] sm:text-[19px] leading-[1.6] text-white/85 max-w-[600px] mx-auto">
+          <p className="mt-5 sm:mt-7 text-[15px] sm:text-[18px] lg:text-[19px] leading-[1.6] text-white/85 max-w-[580px] mx-auto">
             German-engineered AC home wallboxes, commercial DC fast chargers,
             and JuiceBox LiFePO4 backup stations — supplied locally with
             certified installation across Nigeria.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-sm sm:max-w-none mx-auto">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A54E1] hover:bg-[#0844B8] text-white text-[14px] font-semibold tracking-[0.04em] px-10 py-4 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_16px_38px_rgba(10,84,225,0.42)]"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0A54E1] hover:bg-[#0844B8] text-white text-[14px] font-semibold tracking-[0.04em] px-8 sm:px-10 py-3.5 sm:py-4 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_16px_38px_rgba(10,84,225,0.42)]"
             >
               Request a Quote
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/ev-chargers"
-              className="inline-flex items-center justify-center rounded-full border border-white/35 hover:border-white bg-white/10 hover:bg-white/18 backdrop-blur-md text-white text-[14px] font-semibold px-8 py-4 transition-colors"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center rounded-full border border-white/35 hover:border-white bg-white/10 hover:bg-white/18 backdrop-blur-md text-white text-[14px] font-semibold px-8 py-3.5 sm:py-4 transition-colors"
             >
               Explore Products
             </Link>
@@ -252,14 +252,14 @@ export default function HeroVideoSection() {
           aria-hidden="true"
         />
 
-        <div className="relative max-w-[1120px] mx-auto px-6 sm:px-8 py-12 sm:py-16 text-center">
+        <div className="relative max-w-[1120px] mx-auto px-5 sm:px-8 py-10 sm:py-14 lg:py-16 text-center">
           {/* Minimal Redesign Animated Route Strip */}
-          <div className="max-w-[780px] mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-[13px] font-medium text-[#4B5565]">
+          <div className="max-w-[780px] mx-auto flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-5 text-[12px] sm:text-[13px] font-medium text-[#4B5565]">
             <span className="inline-flex items-center gap-2 text-[#0B1220] font-semibold shrink-0">
               <ShieldCheck className="w-4 h-4 text-[#0A54E1]" />
               Blaupunkt Berlin · Est. 1924
             </span>
-            <div className="relative w-full sm:flex-1 h-4 flex items-center min-w-[120px]">
+            <div className="relative w-full max-w-[220px] sm:max-w-none sm:flex-1 h-4 flex items-center min-w-[100px]">
               <div className="w-full border-t-2 border-dashed border-[#9DB7EE]" />
               <span
                 className="route-dot absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#0A54E1] shadow-[0_0_0_5px_rgba(10,84,225,0.18)]"
@@ -273,10 +273,10 @@ export default function HeroVideoSection() {
           </div>
 
           {/* Centered Quick EV Compatibility Finder Bar */}
-          <div className="mt-10 max-w-[640px] mx-auto">
+          <div className="mt-8 sm:mt-10 max-w-[640px] mx-auto">
             <form
               onSubmit={handleQuickCheck}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 bg-[#F1F4F9] p-2 rounded-[28px] sm:rounded-full border border-[#E3E8F0] focus-within:border-[#0A54E1] focus-within:bg-white transition-colors"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 bg-[#F1F4F9] p-2 rounded-[22px] sm:rounded-full border border-[#E3E8F0] focus-within:border-[#0A54E1] focus-within:bg-white transition-colors"
             >
               <label htmlFor="quick-ev-check" className="sr-only">
                 Enter your EV model, city, or power need
@@ -286,12 +286,12 @@ export default function HeroVideoSection() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Try: BYD Atto 3, Lekki home, Abuja hotel, or Starlink backup"
-                className="flex-1 bg-transparent px-5 py-3 text-[15px] text-[#0B1220] placeholder:text-[#6B7585] focus:outline-none"
+                placeholder="Try: BYD Atto 3, Lekki home, Abuja hotel..."
+                className="flex-1 bg-transparent px-4 sm:px-5 py-3 text-[14px] sm:text-[15px] text-[#0B1220] placeholder:text-[#6B7585] focus:outline-none min-w-0"
               />
               <button
                 type="submit"
-                className="rounded-full bg-[#0B1220] hover:bg-[#0A54E1] text-white text-[14px] font-semibold px-7 py-3.5 whitespace-nowrap transition-colors cursor-pointer"
+                className="min-h-[46px] rounded-[16px] sm:rounded-full bg-[#0B1220] hover:bg-[#0A54E1] text-white text-[14px] font-semibold px-7 py-3 whitespace-nowrap transition-colors cursor-pointer"
               >
                 Match Charger
               </button>
@@ -303,14 +303,14 @@ export default function HeroVideoSection() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
-                  className="mt-4 text-left bg-[#F1F4F9] border border-[#D4E0F7] rounded-[24px] p-6"
+                  className="mt-4 text-left bg-[#F1F4F9] border border-[#D4E0F7] rounded-[22px] sm:rounded-[24px] p-5 sm:p-6"
                 >
                   <div className="space-y-1.5">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0A54E1] inline-flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
+                    <p className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0A54E1] inline-flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                       {result.title}
                     </p>
-                    <p className="font-display text-[17px] font-bold text-[#0B1220]">
+                    <p className="font-display text-[16px] sm:text-[17px] font-bold text-[#0B1220]">
                       {result.recommendation}
                     </p>
                     <p className="text-[14px] leading-relaxed text-[#4B5565]">
@@ -320,14 +320,14 @@ export default function HeroVideoSection() {
                   <div className="mt-4 flex flex-wrap items-center gap-4">
                     <Link
                       href={result.href}
-                      className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0A54E1] hover:text-[#0844B8]"
+                      className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0A54E1] hover:text-[#0844B8] py-1"
                     >
                       {result.cta}
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                     <Link
                       href="/contact"
-                      className="text-[14px] font-medium text-[#4B5565] hover:text-[#0B1220]"
+                      className="text-[14px] font-medium text-[#4B5565] hover:text-[#0B1220] py-1"
                     >
                       Book a free site survey
                     </Link>

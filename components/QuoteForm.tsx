@@ -92,11 +92,11 @@ export default function QuoteForm({ initialPathway = 'home' }: QuoteFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[28px] bg-[#F1F4F9] border border-[#E3E8F0] p-7 sm:p-11 space-y-7"
+      className="rounded-[22px] sm:rounded-[28px] bg-[#F1F4F9] border border-[#E3E8F0] p-5 sm:p-9 lg:p-11 space-y-6 sm:space-y-7"
       noValidate
     >
       <div>
-        <label className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-[#6B7585] mb-3">
+        <label className="block text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-[#6B7585] mb-3">
           Select Enquiry Pathway
         </label>
         <div className="flex flex-wrap gap-2">
@@ -107,7 +107,7 @@ export default function QuoteForm({ initialPathway = 'home' }: QuoteFormProps) {
                 key={opt.id}
                 type="button"
                 onClick={() => setPathway(opt.id)}
-                className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                className={`min-h-[40px] rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
                   active
                     ? 'bg-[#0A54E1] text-white'
                     : 'bg-white text-[#4B5565] border border-[#E3E8F0] hover:border-[#0A54E1]'
@@ -249,10 +249,10 @@ export default function QuoteForm({ initialPathway = 'home' }: QuoteFormProps) {
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-4 pt-2">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A54E1] hover:bg-[#0844B8] text-white text-[14px] font-semibold px-9 py-4 transition-all hover:-translate-y-0.5 shadow-[0_12px_28px_rgba(10,84,225,0.24)] cursor-pointer"
+          className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0A54E1] hover:bg-[#0844B8] text-white text-[14px] font-semibold px-9 py-3.5 sm:py-4 transition-all hover:-translate-y-0.5 shadow-[0_12px_28px_rgba(10,84,225,0.24)] cursor-pointer"
         >
           <Send className="w-4 h-4" />
           Request Tailored Quote
@@ -262,7 +262,7 @@ export default function QuoteForm({ initialPathway = 'home' }: QuoteFormProps) {
           href={`https://wa.me/2348007473637?text=${whatsappText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0B1220] hover:text-[#0A54E1] transition-colors"
+          className="inline-flex items-center justify-center sm:justify-start gap-2 py-2 text-[14px] font-semibold text-[#0B1220] hover:text-[#0A54E1] transition-colors"
         >
           <MessageCircle className="w-4 h-4 text-[#0A54E1]" />
           Prefer WhatsApp? Message our team

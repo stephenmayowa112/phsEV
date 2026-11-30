@@ -49,7 +49,7 @@ export default function FAQSearchClient({ faqs }: { faqs: FAQItem[] }) {
           />
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap gap-2 pb-1 snap-x">
           {CATEGORIES.map((cat) => {
             const active = cat === selectedCategory;
             return (
@@ -57,7 +57,7 @@ export default function FAQSearchClient({ faqs }: { faqs: FAQItem[] }) {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap snap-start min-h-[40px] rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
                   active
                     ? 'bg-[#0A54E1] text-white'
                     : 'bg-[#F1F4F9] text-[#4B5565] hover:text-[#0B1220]'

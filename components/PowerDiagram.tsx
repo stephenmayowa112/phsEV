@@ -2,17 +2,17 @@ import { Sun, Zap, ShieldCheck, Car, Gauge } from 'lucide-react';
 
 export default function PowerDiagram() {
   return (
-    <div className="rounded-[28px] bg-[#F1F4F9] border border-[#E3E8F0] p-7 sm:p-11">
-      <div className="max-w-2xl mb-9">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A54E1] mb-2">
+    <div className="rounded-[22px] sm:rounded-[28px] bg-[#F1F4F9] border border-[#E3E8F0] p-5 sm:p-9 lg:p-11">
+      <div className="max-w-2xl mb-7 sm:mb-9">
+        <p className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A54E1] mb-2">
           Nigerian Hybrid Power Architecture
         </p>
-        <h3 className="font-display text-[24px] sm:text-[30px] font-bold tracking-[-0.025em] text-[#0B1220]">
+        <h3 className="font-display text-[22px] sm:text-[28px] lg:text-[30px] font-bold tracking-[-0.025em] text-[#0B1220]">
           How Blaupunkt integrates with grid, solar &amp; backup power
         </h3>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
         {/* Stage 1: Power Sources */}
         <div className="rounded-[22px] bg-white border border-[#E3E8F0] p-6 space-y-3">
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B7585]">

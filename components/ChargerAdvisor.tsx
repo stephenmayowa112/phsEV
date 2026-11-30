@@ -84,17 +84,17 @@ export default function ChargerAdvisor() {
   const rec = getRecommendation();
 
   return (
-    <div className="rounded-[28px] bg-[#F1F4F9] border border-[#E3E8F0] p-7 sm:p-11">
-      <div className="mb-8">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A54E1] mb-2">
+    <div className="rounded-[22px] sm:rounded-[28px] bg-[#F1F4F9] border border-[#E3E8F0] p-5 sm:p-9 lg:p-11">
+      <div className="mb-6 sm:mb-8">
+        <p className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A54E1] mb-2">
           30-Second Charger Finder
         </p>
-        <h3 className="font-display text-[26px] sm:text-[32px] font-bold tracking-[-0.025em] text-[#0B1220]">
+        <h3 className="font-display text-[22px] sm:text-[30px] lg:text-[32px] font-bold tracking-[-0.025em] text-[#0B1220]">
           Find the right Blaupunkt charger for your site
         </h3>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-start">
         <div className="lg:col-span-7 space-y-6">
           {/* Step 1 */}
           <div>
@@ -112,7 +112,7 @@ export default function ChargerAdvisor() {
                   key={opt.id}
                   type="button"
                   onClick={() => setUseCase(opt.id as UseCase)}
-                  className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                  className={`min-h-[40px] rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
                     useCase === opt.id
                       ? 'bg-[#0A54E1] text-white'
                       : 'bg-white text-[#4B5565] border border-[#E3E8F0] hover:border-[#0A54E1]'
@@ -139,7 +139,7 @@ export default function ChargerAdvisor() {
                   key={opt.id}
                   type="button"
                   onClick={() => setSupply(opt.id as SupplyType)}
-                  className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                  className={`min-h-[40px] rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
                     supply === opt.id
                       ? 'bg-[#0A54E1] text-white'
                       : 'bg-white text-[#4B5565] border border-[#E3E8F0] hover:border-[#0A54E1]'
@@ -166,7 +166,7 @@ export default function ChargerAdvisor() {
                   key={opt.id}
                   type="button"
                   onClick={() => setPort(opt.id as PortType)}
-                  className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                  className={`min-h-[40px] rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
                     port === opt.id
                       ? 'bg-[#0A54E1] text-white'
                       : 'bg-white text-[#4B5565] border border-[#E3E8F0] hover:border-[#0A54E1]'
@@ -180,34 +180,34 @@ export default function ChargerAdvisor() {
         </div>
 
         {/* Output Card */}
-        <div className="lg:col-span-5 rounded-[24px] bg-white border border-[#D4E0F7] p-7 space-y-4">
-          <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0A54E1]">
-            <CheckCircle2 className="w-4 h-4" />
+        <div className="lg:col-span-5 rounded-[20px] sm:rounded-[24px] bg-white border border-[#D4E0F7] p-6 sm:p-7 space-y-4">
+          <div className="flex items-center gap-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0A54E1]">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
             Suggested Configuration
           </div>
-          <h4 className="font-display text-[22px] font-bold text-[#0B1220] leading-snug">
+          <h4 className="font-display text-[20px] sm:text-[22px] font-bold text-[#0B1220] leading-snug">
             {rec.model}
           </h4>
           <p className="font-mono text-[13px] text-[#0A54E1] font-medium">
             {rec.power}
           </p>
           <p className="text-[14px] leading-relaxed text-[#4B5565]">{rec.reason}</p>
-          <p className="text-[12px] text-[#6B7585] pt-1 border-t border-[#E3E8F0]">
+          <p className="text-[12px] text-[#6B7585] pt-2 border-t border-[#E3E8F0]">
             Final charger specification is always confirmed by a qualified PHS
             Energy installer after inspecting voltage, earthing, phase and load
             capacity.
           </p>
-          <div className="pt-2 flex flex-wrap items-center gap-4">
+          <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
             <Link
               href={rec.href}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#0A54E1] hover:bg-[#0844B8] text-white text-[13px] font-semibold px-6 py-3 transition-colors"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0A54E1] hover:bg-[#0844B8] text-white text-[13px] font-semibold px-6 py-3 transition-colors"
             >
               {rec.cta}
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/contact?pathway=survey"
-              className="text-[13px] font-semibold text-[#0B1220] hover:text-[#0A54E1]"
+              className="text-center sm:text-left py-1.5 text-[13px] font-semibold text-[#0B1220] hover:text-[#0A54E1]"
             >
               Book free survey
             </Link>

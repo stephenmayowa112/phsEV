@@ -3,18 +3,18 @@ import { Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-white border-t border-[#E3E8F0] mt-24">
-      <div className="max-w-[1120px] mx-auto px-6 sm:px-8 py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12">
+    <footer className="bg-white border-t border-[#E3E8F0] mt-16 sm:mt-24">
+      <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#0A54E1]" aria-hidden="true" />
               <span className="font-display text-[17px] font-bold tracking-[-0.02em] text-[#0B1220]">
                 PHS Energy
               </span>
             </Link>
-            <p className="text-[14px] leading-relaxed text-[#4B5565] max-w-xs">
+            <p className="text-[14px] leading-relaxed text-[#4B5565] max-w-sm">
               Official distributor of Blaupunkt EV chargers and JuiceBox portable power
               stations in Nigeria. Backed by PHS (Pro Hands Supplies) with nationwide
               supply and certified installation.
@@ -29,16 +29,16 @@ export default function SiteFooter() {
             <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6B7585]">
               Products
             </h3>
-            <ul className="space-y-2.5 text-[14px] text-[#4B5565]">
+            <ul className="space-y-2 text-[14px] text-[#4B5565]">
               <li>
-                <Link href="/ev-chargers" className="hover:text-[#0A54E1] transition-colors">
+                <Link href="/ev-chargers" className="inline-block py-1 hover:text-[#0A54E1] transition-colors">
                   All EV Chargers
                 </Link>
               </li>
               <li>
                 <Link
                   href="/ev-chargers/ac-chargers"
-                  className="hover:text-[#0A54E1] transition-colors"
+                  className="inline-block py-1 hover:text-[#0A54E1] transition-colors"
                 >
                   AC Home Wallboxes
                 </Link>
@@ -46,7 +46,7 @@ export default function SiteFooter() {
               <li>
                 <Link
                   href="/ev-chargers/dc-fast-chargers"
-                  className="hover:text-[#0A54E1] transition-colors"
+                  className="inline-block py-1 hover:text-[#0A54E1] transition-colors"
                 >
                   DC Fast Chargers
                 </Link>
@@ -54,13 +54,13 @@ export default function SiteFooter() {
               <li>
                 <Link
                   href="/ev-chargers/portable-chargers"
-                  className="hover:text-[#0A54E1] transition-colors"
+                  className="inline-block py-1 hover:text-[#0A54E1] transition-colors"
                 >
                   Portable Chargers &amp; Cables
                 </Link>
               </li>
               <li>
-                <Link href="/power-stations" className="hover:text-[#0A54E1] transition-colors">
+                <Link href="/power-stations" className="inline-block py-1 hover:text-[#0A54E1] transition-colors">
                   JuiceBox Power Stations
                 </Link>
               </li>
@@ -72,29 +72,29 @@ export default function SiteFooter() {
             <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6B7585]">
               Explore
             </h3>
-            <ul className="space-y-2.5 text-[14px] text-[#4B5565]">
+            <ul className="space-y-2 text-[14px] text-[#4B5565]">
               <li>
-                <Link href="/business" className="hover:text-[#0A54E1] transition-colors">
+                <Link href="/business" className="inline-block py-1 hover:text-[#0A54E1] transition-colors">
                   For Business
                 </Link>
               </li>
               <li>
-                <Link href="/installation" className="hover:text-[#0A54E1] transition-colors">
+                <Link href="/installation" className="inline-block py-1 hover:text-[#0A54E1] transition-colors">
                   Installation &amp; Survey
                 </Link>
               </li>
               <li>
-                <Link href="/ev-guide" className="hover:text-[#0A54E1] transition-colors">
+                <Link href="/ev-guide" className="inline-block py-1 hover:text-[#0A54E1] transition-colors">
                   Nigeria EV Guide
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-[#0A54E1] transition-colors">
+                <Link href="/faq" className="inline-block py-1 hover:text-[#0A54E1] transition-colors">
                   FAQ
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#0A54E1] transition-colors">
+                <Link href="/about" className="inline-block py-1 hover:text-[#0A54E1] transition-colors">
                   About PHS Energy
                 </Link>
               </li>
@@ -102,7 +102,7 @@ export default function SiteFooter() {
           </div>
 
           {/* Contact */}
-          <div className="lg:col-span-3 space-y-3.5">
+          <div className="sm:col-span-2 lg:col-span-3 space-y-3.5">
             <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6B7585]">
               Nigeria Support
             </h3>
@@ -113,7 +113,7 @@ export default function SiteFooter() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#0A54E1] shrink-0" />
-                <a href="tel:+2348007473637" className="hover:text-[#0A54E1] transition-colors">
+                <a href="tel:+2348007473637" className="py-0.5 hover:text-[#0A54E1] transition-colors">
                   +234 800 747 3637
                 </a>
               </li>
@@ -121,7 +121,7 @@ export default function SiteFooter() {
                 <Mail className="w-4 h-4 text-[#0A54E1] shrink-0" />
                 <a
                   href="mailto:enquiries@phsenergy.ng"
-                  className="hover:text-[#0A54E1] transition-colors"
+                  className="py-0.5 hover:text-[#0A54E1] transition-colors break-all"
                 >
                   enquiries@phsenergy.ng
                 </a>
@@ -130,7 +130,7 @@ export default function SiteFooter() {
             <div className="pt-2">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0A54E1] hover:text-[#0844B8] transition-colors"
+                className="inline-flex items-center gap-1.5 py-1 text-[14px] font-semibold text-[#0A54E1] hover:text-[#0844B8] transition-colors"
               >
                 Book a free site survey
                 <ArrowUpRight className="w-4 h-4" />
@@ -139,7 +139,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 pt-8 border-t border-[#E3E8F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-[#6B7585]">
+        <div className="mt-12 pt-7 border-t border-[#E3E8F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[13px] text-[#6B7585]">
           <p>© {new Date().getFullYear()} PHS Energy — Official Blaupunkt EV Distributor in Nigeria.</p>
           <p>Part of PHS (Pro Hands Supplies) · Genuine European-certified stock</p>
         </div>

@@ -140,18 +140,54 @@ export default function EVChargersHubPage() {
         </div>
       </section>
 
-      {/* Comparison Table */}
-      <section className="max-w-[1120px] mx-auto px-6 sm:px-8 py-14 border-t border-[#E3E8F0]">
-        <div className="max-w-2xl mb-8">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A54E1] mb-2">
+      {/* Comparison Section: Cards on Mobile, Table on Tablet/Desktop */}
+      <section className="max-w-[1120px] mx-auto px-5 sm:px-8 py-12 sm:py-14 border-t border-[#E3E8F0]">
+        <div className="max-w-2xl mb-7 sm:mb-8">
+          <p className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A54E1] mb-2">
             At-a-Glance Comparison
           </p>
-          <h2 className="font-display text-[28px] sm:text-[36px] font-bold tracking-[-0.025em] text-[#0B1220]">
+          <h2 className="font-display text-[24px] sm:text-[34px] lg:text-[36px] font-bold tracking-[-0.025em] text-[#0B1220]">
             Charging speed across a typical 60kWh electric car.
           </h2>
         </div>
 
-        <div className="overflow-x-auto rounded-[24px] border border-[#E3E8F0]">
+        {/* Mobile Stacked Cards */}
+        <div className="md:hidden space-y-4">
+          {COMPARISON_ROWS.map((row) => (
+            <div
+              key={row.type}
+              className="rounded-[22px] bg-[#F1F4F9] border border-[#E3E8F0] p-5 space-y-3"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="font-display text-[17px] font-bold text-[#0B1220]">
+                  {row.type}
+                </h3>
+                <span className="font-mono text-[13px] font-semibold text-[#0A54E1] tabular-nums">
+                  {row.output}
+                </span>
+              </div>
+              <dl className="space-y-2 text-[13px] border-t border-[#E3E8F0] pt-3">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-[#6B7585]">60kWh Time</dt>
+                  <dd className="text-[#0B1220] font-medium text-right tabular-nums">
+                    {row.time60}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-[#6B7585]">Supply</dt>
+                  <dd className="text-[#4B5565] text-right">{row.supply}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-[#6B7585]">Best For</dt>
+                  <dd className="text-[#4B5565] text-right">{row.useCase}</dd>
+                </div>
+              </dl>
+            </div>
+          ))}
+        </div>
+
+        {/* Tablet & Desktop Table */}
+        <div className="hidden md:block overflow-x-auto rounded-[24px] border border-[#E3E8F0]">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-[#F1F4F9] text-[12px] font-semibold uppercase tracking-[0.1em] text-[#6B7585]">

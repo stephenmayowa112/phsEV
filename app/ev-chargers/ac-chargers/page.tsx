@@ -112,20 +112,20 @@ export default function ACChargersPage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
           {AC_CHARGERS.map((unit) => (
             <div
               key={unit.id}
-              className="rounded-[28px] bg-[#F1F4F9] border border-[#E3E8F0] p-8 sm:p-9 flex flex-col justify-between space-y-6"
+              className="rounded-[22px] sm:rounded-[28px] bg-[#F1F4F9] border border-[#E3E8F0] p-6 sm:p-8 lg:p-9 flex flex-col justify-between space-y-6"
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-4 text-[12px] font-mono">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono">
                   <span className="text-[#0A54E1] font-semibold uppercase tracking-wider">
                     {unit.series} Series
                   </span>
                   <span className="text-[#6B7585]">Request a quote</span>
                 </div>
-                <h3 className="font-display text-[23px] font-bold text-[#0B1220]">
+                <h3 className="font-display text-[21px] sm:text-[23px] font-bold text-[#0B1220]">
                   Blaupunkt {unit.model}
                 </h3>
                 <p className="text-[14px] text-[#4B5565] leading-relaxed">{unit.bestFor}</p>
@@ -164,17 +164,17 @@ export default function ACChargersPage() {
                 </ul>
               </div>
 
-              <div className="pt-4 border-t border-[#E3E8F0] flex items-center justify-between gap-4">
+              <div className="pt-4 border-t border-[#E3E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <Link
                   href="/contact?pathway=home"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0A54E1] hover:bg-[#0844B8] text-white text-[13px] font-semibold px-6 py-3 transition-colors"
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0A54E1] hover:bg-[#0844B8] text-white text-[13px] font-semibold px-6 py-3 transition-colors"
                 >
                   Request Quote
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/installation"
-                  className="text-[13px] font-semibold text-[#4B5565] hover:text-[#0B1220]"
+                  className="text-center sm:text-left py-1 text-[13px] font-semibold text-[#4B5565] hover:text-[#0B1220]"
                 >
                   Survey checklist
                 </Link>

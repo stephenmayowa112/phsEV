@@ -149,7 +149,7 @@ export default function BusinessPage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             ['01', 'Site & Load Feasibility', 'Transformer capacity, three-phase feed, bay layout and traffic study.'],
             ['02', 'Hardware Specification', 'Matching 22kW AC, 40kW Single or 160kW Mixed CCS2 + GB/T stations.'],
@@ -158,7 +158,7 @@ export default function BusinessPage() {
           ].map(([num, title, desc]) => (
             <div
               key={num}
-              className="rounded-[24px] bg-[#F1F4F9] border border-[#E3E8F0] p-7 space-y-3"
+              className="rounded-[22px] sm:rounded-[24px] bg-[#F1F4F9] border border-[#E3E8F0] p-6 sm:p-7 space-y-3"
             >
               <span className="font-mono text-[13px] font-semibold text-[#0A54E1]">{num}</span>
               <h3 className="font-display text-[17px] font-bold text-[#0B1220]">{title}</h3>
