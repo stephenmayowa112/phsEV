@@ -199,7 +199,7 @@ export default function PowerStationsPage() {
 
       {/* Interactive Runtime Calculator */}
       <section className="max-w-[1120px] mx-auto px-6 sm:px-8 py-12">
-        <JuiceBoxCalculator />
+        <JuiceBoxCalculator stations={POWER_STATIONS} />
       </section>
 
       <section className="max-w-[1120px] mx-auto px-6 sm:px-8 py-16 border-t border-[#E3E8F0]">

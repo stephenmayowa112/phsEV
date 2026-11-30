@@ -14,7 +14,7 @@ import IndustryTabs from '@/components/IndustryTabs';
 import FAQAccordion from '@/components/FAQAccordion';
 import CtaBanner from '@/components/CtaBanner';
 import JsonLd from '@/components/JsonLd';
-import { ALL_FAQS, GUIDE_ARTICLES } from '@/lib/data';
+import { ALL_FAQS, GUIDE_ARTICLES, INDUSTRY_SOLUTIONS } from '@/lib/data';
 import { getFAQSchema, getLocalBusinessSchema } from '@/lib/seo';
 
 const PRODUCT_CARDS = [
@@ -243,7 +243,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <IndustryTabs />
+        <IndustryTabs solutions={INDUSTRY_SOLUTIONS} />
       </section>
 
       {/* 6. Why PHS Energy — Editorial 3-Column Trust Row */}

@@ -3,12 +3,13 @@ import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import MotionProvider from '@/components/MotionProvider';
 import JsonLd from '@/components/JsonLd';
 import { getOrganizationSchema, getWebSiteSchema, SITE_URL } from '@/lib/seo';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['600', '700'],
   variable: '--font-plus-jakarta',
   display: 'swap',
 });
@@ -61,14 +62,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en-NG"
       className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <link
+          rel="preconnect"
+          href="https://res.cloudinary.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <link
+          rel="preload"
+          as="image"
+          href="https://res.cloudinary.com/dkkyvnhhg/video/upload/so_0,w_1280,c_limit,q_auto:eco,f_jpg/gemini_generated_video_659a6519_bdemiv.jpg"
+        />
+      </head>
       <body
         suppressHydrationWarning
         className="min-h-screen flex flex-col bg-white text-[#0B1220] antialiased selection:bg-[#0A54E1] selection:text-white"
       >
         <JsonLd data={[getOrganizationSchema(), getWebSiteSchema()]} />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        <MotionProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+        </MotionProvider>
       </body>
     </html>
   );

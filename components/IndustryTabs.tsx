@@ -2,14 +2,17 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'motion/react';
+import { m, AnimatePresence } from 'motion/react';
 import { ArrowRight, CheckCircle2, Cpu, Zap } from 'lucide-react';
-import { INDUSTRY_SOLUTIONS } from '@/lib/data';
+import type { IndustrySolution } from '@/lib/data';
 
-export default function IndustryTabs() {
-  const [activeId, setActiveId] = useState(INDUSTRY_SOLUTIONS[0].id);
-  const current =
-    INDUSTRY_SOLUTIONS.find((s) => s.id === activeId) || INDUSTRY_SOLUTIONS[0];
+interface IndustryTabsProps {
+  solutions: IndustrySolution[];
+}
+
+export default function IndustryTabs({ solutions }: IndustryTabsProps) {
+  const [activeId, setActiveId] = useState(solutions[0].id);
+  const current = solutions.find((s) => s.id === activeId) || solutions[0];
 
   return (
     <div className="space-y-8">
@@ -19,7 +22,7 @@ export default function IndustryTabs() {
         aria-label="Industries served by PHS Energy"
         className="flex flex-wrap gap-2"
       >
-        {INDUSTRY_SOLUTIONS.map((item) => {
+        {solutions.map((item) => {
           const active = item.id === activeId;
           return (
             <button
@@ -42,7 +45,7 @@ export default function IndustryTabs() {
 
       {/* Active Sector Panel */}
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={current.id}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -113,7 +116,7 @@ export default function IndustryTabs() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

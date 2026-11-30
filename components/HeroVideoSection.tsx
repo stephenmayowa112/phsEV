@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'motion/react';
+import { m, AnimatePresence } from 'motion/react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -10,10 +10,13 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
+// Audio-stripped (ac_none), 720p-capped, eco-compressed Cloudinary stream for fast first-frame playback
 const CLOUDINARY_MP4_URL =
-  'https://res.cloudinary.com/dkkyvnhhg/video/upload/q_auto/gemini_generated_video_659a6519_bdemiv.mp4';
+  'https://res.cloudinary.com/dkkyvnhhg/video/upload/ac_none,w_1280,c_limit,q_auto:eco,f_mp4/gemini_generated_video_659a6519_bdemiv.mp4';
 const CLOUDINARY_WEBM_URL =
-  'https://res.cloudinary.com/dkkyvnhhg/video/upload/q_auto,f_webm/gemini_generated_video_659a6519_bdemiv.webm';
+  'https://res.cloudinary.com/dkkyvnhhg/video/upload/ac_none,w_1280,c_limit,q_auto:eco,f_webm/gemini_generated_video_659a6519_bdemiv.webm';
+const CLOUDINARY_POSTER_URL =
+  'https://res.cloudinary.com/dkkyvnhhg/video/upload/so_0,w_1280,c_limit,q_auto:eco,f_jpg/gemini_generated_video_659a6519_bdemiv.jpg';
 const CLOUDINARY_EMBED_FALLBACK =
   'https://player.cloudinary.com/embed/?cloud_name=dkkyvnhhg&public_id=gemini_generated_video_659a6519_bdemiv&player[autoplay]=true&player[muted]=true&player[loop]=true&player[controls]=false&player[hideContextMenu]=true';
 
@@ -159,7 +162,7 @@ export default function HeroVideoSection() {
     <div className="bg-white">
       {/* Full-Bleed Cinematic EV Video Background Hero */}
       <section className="relative w-full min-h-[78vh] sm:min-h-[82vh] max-h-[880px] flex items-center justify-center overflow-hidden bg-[#0B1220]">
-        {/* Looping Background Video Layer */}
+        {/* Looping Silent Background Video Layer (720p audio-stripped eco stream + 41KB exact first-frame poster) */}
         {!videoFailed ? (
           <video
             ref={videoRef}
@@ -168,12 +171,12 @@ export default function HeroVideoSection() {
             loop
             muted
             playsInline
-            preload="auto"
-            poster="/images/ev-hero-lagos.jpg"
+            preload="metadata"
+            poster={CLOUDINARY_POSTER_URL}
             onError={() => setVideoFailed(true)}
           >
-            <source src={CLOUDINARY_MP4_URL} type="video/mp4" />
             <source src={CLOUDINARY_WEBM_URL} type="video/webm" />
+            <source src={CLOUDINARY_MP4_URL} type="video/mp4" />
           </video>
         ) : (
           <iframe
@@ -203,7 +206,7 @@ export default function HeroVideoSection() {
           <h1 className="font-display text-[clamp(40px,6.1vw,80px)] font-bold leading-[1.03] tracking-[-0.035em] text-white mx-auto max-w-[960px]">
             <span className="block min-h-[1.12em] text-[#6AA3FF] relative overflow-hidden">
               <AnimatePresence mode="wait">
-                <motion.span
+                <m.span
                   key={ROTATING_PHRASES[phraseIndex]}
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -212,7 +215,7 @@ export default function HeroVideoSection() {
                   className="inline-block"
                 >
                   {ROTATING_PHRASES[phraseIndex]}
-                </motion.span>
+                </m.span>
               </AnimatePresence>
             </span>
             <span className="block mt-1">made simple.</span>
@@ -296,7 +299,7 @@ export default function HeroVideoSection() {
 
             <AnimatePresence>
               {result && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
@@ -329,7 +332,7 @@ export default function HeroVideoSection() {
                       Book a free site survey
                     </Link>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

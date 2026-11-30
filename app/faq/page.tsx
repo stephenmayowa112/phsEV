@@ -35,7 +35,7 @@ export default function FAQPage() {
       />
 
       <section className="max-w-[920px] mx-auto px-6 sm:px-8 py-16">
-        <FAQSearchClient />
+        <FAQSearchClient faqs={ALL_FAQS} />
       </section>
 
       <CtaBanner

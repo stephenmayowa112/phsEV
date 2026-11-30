@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { BatteryCharging, Info, Plus, Minus, ArrowRight } from 'lucide-react';
-import { POWER_STATIONS } from '@/lib/data';
+import type { PowerStationSpec } from '@/lib/data';
 
 interface AppliancePreset {
   id: string;
@@ -24,7 +24,11 @@ const APPLIANCES: AppliancePreset[] = [
 
 const EFFICIENCY_FACTOR = 0.85;
 
-export default function JuiceBoxCalculator() {
+export default function JuiceBoxCalculator({
+  stations,
+}: {
+  stations: PowerStationSpec[];
+}) {
   const [counts, setCounts] = useState<Record<string, number>>(() =>
     APPLIANCES.reduce(
       (acc, item) => ({ ...acc, [item.id]: item.defaultCount }),
@@ -115,7 +119,7 @@ export default function JuiceBoxCalculator() {
         {/* Live Model Comparison */}
         <div className="lg:col-span-5 flex flex-col justify-between gap-4">
           <div className="space-y-3.5">
-            {POWER_STATIONS.map((station) => {
+            {stations.map((station) => {
               const exceedsOutput = totalWatts > station.ratedOutputW;
               const hours =
                 totalWatts > 0

@@ -6,6 +6,7 @@ import PageHeader from '@/components/PageHeader';
 import IndustryTabs from '@/components/IndustryTabs';
 import CtaBanner from '@/components/CtaBanner';
 import JsonLd from '@/components/JsonLd';
+import { INDUSTRY_SOLUTIONS } from '@/lib/data';
 import { getBreadcrumbSchema, getServiceSchema } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -134,7 +135,7 @@ export default function BusinessPage() {
             Solutions tailored to your property or fleet.
           </h2>
         </div>
-        <IndustryTabs />
+        <IndustryTabs solutions={INDUSTRY_SOLUTIONS} />
       </section>
 
       {/* Turnkey Delivery Steps */}

@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { Search } from 'lucide-react';
-import { ALL_FAQS, type FAQItem } from '@/lib/data';
+import type { FAQItem } from '@/lib/data';
 import FAQAccordion from '@/components/FAQAccordion';
 
 const CATEGORIES: ('All' | FAQItem['category'])[] = [
@@ -14,13 +14,13 @@ const CATEGORIES: ('All' | FAQItem['category'])[] = [
   'Costs & Buying',
 ];
 
-export default function FAQSearchClient() {
+export default function FAQSearchClient({ faqs }: { faqs: FAQItem[] }) {
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'All' | FAQItem['category']>('All');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return ALL_FAQS.filter((item) => {
+    return faqs.filter((item) => {
       const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
       const matchesQuery =
         !q ||
@@ -28,7 +28,7 @@ export default function FAQSearchClient() {
         item.answer.toLowerCase().includes(q);
       return matchesCat && matchesQuery;
     });
-  }, [query, selectedCategory]);
+  }, [faqs, query, selectedCategory]);
 
   return (
     <div className="space-y-8">
@@ -71,7 +71,7 @@ export default function FAQSearchClient() {
       </div>
 
       <p className="text-[13px] text-[#6B7585] font-mono tabular-nums">
-        Showing {filtered.length} of {ALL_FAQS.length} answers
+        Showing {filtered.length} of {faqs.length} answers
       </p>
 
       {filtered.length > 0 ? (
