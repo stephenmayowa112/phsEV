@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #0B1220;
+  --color-slate-body: #4B5565;
+  --color-slate-muted: #6B7585;
+  --color-surface-soft: #F1F4F9;
+  --color-border-hairline: #E3E8F0;
+  --color-cobalt: #0A54E1;
+  --color-cobalt-dark: #0844B8;
+  --color-cobalt-soft: #EAF1FF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0B1220;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Minimal redesign subtle ambient hero dot grid & blobs */
+.hero-dot-grid {
+  background-image: radial-gradient(#B9C9E8 1.25px, transparent 1.35px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 18%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 18%, transparent 80%);
+}
+
+@keyframes routePulse {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 10px);
+    opacity: 0;
+  }
+}
+
+.route-dot {
+  animation: routePulse 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+.ken-burns-active {
+  animation: kenBurnsSlow 16s ease-in-out infinite;
+}
+
+@keyframes ambientBlobFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(16px, -14px, 0) scale(1.05);
+  }
+}
+
+.ambient-blob {
+  animation: ambientBlobFloat 14s ease-in-out infinite;
+}
