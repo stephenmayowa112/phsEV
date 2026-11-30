@@ -42,9 +42,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: 'any' },
     ],
-    apple: '/apple-icon.png',
   },
   openGraph: {
     title: 'Blaupunkt EV Chargers and Power Stations in Nigeria | PHS Energy',
