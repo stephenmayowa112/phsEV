@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHS Energy OG Image Template</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0A54E1 0%, #0844B8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        .og-container {
+            width: 1200px;
+            height: 630px;
+            background: linear-gradient(135deg, #0A54E1 0%, #0844B8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Decorative elements */
+        .circle-1 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            top: -100px;
+            right: -100px;
+        }
+        
+        .circle-2 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            bottom: -50px;
+            left: -50px;
+        }
+        
+        /* Lightning bolt background pattern */
+        .lightning-pattern {
+            position: absolute;
+            right: 100px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.15;
+        }
+        
+        .lightning-bolt {
+            width: 200px;
+            height: 300px;
+            fill: white;
+        }
+        
+        /* Content */
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 80px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo-icon svg {
+            width: 50px;
+            height: 50px;
+            fill: #0A54E1;
+        }
+        
+        .logo-text {
+            color: white;
+        }
+        
+        .logo-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 18px;
+            font-weight: 500;
+            opacity: 0.9;
+            font-family: 'DM Sans', sans-serif;
+        }
+        
+        .main-message {
+            max-width: 700px;
+        }
+        
+        .main-message h2 {
+            font-size: 56px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+        }
+        
+        .main-message p {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.4;
+            font-family: 'DM Sans', sans-serif;
+        }
+        
+        .footer-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .cities {
+            display: flex;
+            gap: 30px;
+            font-family: 'DM Sans', sans-serif;
+        }
+        
+        .city {
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .city::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .blaupunkt-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="og-container">
+        <!-- Decorative circles -->
+        <div class="circle-1"></div>
+        <div class="circle-2"></div>
+        
+        <!-- Lightning pattern -->
+        <div class="lightning-pattern">
+            <svg class="lightning-bolt" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 0L20 60H40L35 150L80 70H60L50 0Z"/>
+            </svg>
+        </div>
+        
+        <!-- Main content -->
+        <div class="content">
+            <!-- Logo section -->
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 14L20 32H28L26 50L40 30H32L32 14Z"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>PHS ENERGY</h1>
+                    <p>Powering Electric Mobility</p>
+                </div>
+            </div>
+            
+            <!-- Main message -->
+            <div class="main-message">
+                <h2>Official Blaupunkt EV Distributor in Nigeria</h2>
+                <p>AC home chargers, DC fast chargers and portable power stations for homes, businesses and fleets.</p>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer-section">
+                <div class="cities">
+                    <div class="city">Lagos</div>
+                    <div class="city">Abuja</div>
+                    <div class="city">Port Harcourt</div>
+                    <div class="city">Ibadan</div>
+                </div>
+                <div class="blaupunkt-badge">
+                    Genuine • Certified • Local Support
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Instructions for taking screenshot
+        console.log('%c📸 OG Image Template Ready!', 'font-size: 20px; color: #0A54E1; font-weight: bold;');
+        console.log('%cTo capture as PNG:', 'font-size: 14px; color: #6B7585;');
+        console.log('1. Right-click on the blue container');
+        console.log('2. "Inspect Element"');
+        console.log('3. Right-click on <div class="og-container">');
+        console.log('4. "Capture node screenshot"');
+        console.log('5. Save as og-image.png in /public/ folder');
+        console.log('\nOr use browser screenshot tools at 1200x630px');
+    </script>
+</body>
+</html>

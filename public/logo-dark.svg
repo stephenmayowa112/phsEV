@@ -1,0 +1,24 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- PHS Energy Logo - Dark Version (for light backgrounds) -->
+  
+  <!-- Lightning bolt icon -->
+  <g id="lightning-icon">
+    <path d="M20 10L10 30H18L16 50L30 25H22L20 10Z" fill="#0A54E1"/>
+    <path d="M20 10L10 30H18L16 50L30 25H22L20 10Z" stroke="#0B1220" stroke-width="1" stroke-linejoin="round"/>
+  </g>
+  
+  <!-- PHS Text -->
+  <g id="phs-text">
+    <text x="45" y="35" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="700" fill="#0B1220">PHS</text>
+  </g>
+  
+  <!-- ENERGY Text -->
+  <g id="energy-text">
+    <text x="110" y="35" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="600" fill="#0A54E1">ENERGY</text>
+  </g>
+  
+  <!-- Tagline -->
+  <g id="tagline">
+    <text x="45" y="48" font-family="DM Sans, sans-serif" font-size="8" font-weight="400" fill="#6B7585" letter-spacing="0.5">Official Blaupunkt EV Distributor • Nigeria</text>
+  </g>
+</svg>

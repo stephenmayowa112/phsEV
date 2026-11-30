@@ -8,6 +8,8 @@ export function getOrganizationSchema() {
     description:
       'Official distributor of Blaupunkt EV chargers and portable power stations in Nigeria.',
     url: SITE_URL,
+    logo: `${SITE_URL}/logo.svg`,
+    image: `${SITE_URL}/og-image.png`,
     parentOrganization: {
       '@type': 'Organization',
       name: 'PHS (Pro Hands Supplies)',

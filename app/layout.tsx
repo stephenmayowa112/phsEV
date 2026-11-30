@@ -39,6 +39,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: '/apple-icon.png',
+  },
   openGraph: {
     title: 'Blaupunkt EV Chargers and Power Stations in Nigeria | PHS Energy',
     description:
@@ -47,12 +54,21 @@ export const metadata: Metadata = {
     siteName: 'PHS Energy',
     locale: 'en_NG',
     url: SITE_URL,
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'PHS Energy - Official Blaupunkt EV Distributor in Nigeria',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Blaupunkt EV Chargers and Power Stations in Nigeria | PHS Energy',
     description:
       'Official Blaupunkt EV distributor in Nigeria. AC home chargers, DC fast chargers and portable power stations, with installation in Lagos, Abuja and beyond.',
+    images: ['/og-image.png'],
   },
 };
 
