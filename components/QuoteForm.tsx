@@ -69,7 +69,7 @@ export default function QuoteForm({ initialPathway = 'home' }: QuoteFormProps) {
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
           <a
-            href={`https://wa.me/2348007473637?text=${whatsappText}`}
+            href={`https://wa.me/2348147982690?text=${whatsappText}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#0A54E1] hover:bg-[#0844B8] text-white text-[14px] font-semibold px-7 py-3.5 transition-colors"
@@ -259,7 +259,7 @@ export default function QuoteForm({ initialPathway = 'home' }: QuoteFormProps) {
         </button>
 
         <a
-          href={`https://wa.me/2348007473637?text=${whatsappText}`}
+          href={`https://wa.me/2348147982690?text=${whatsappText}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center sm:justify-start gap-2 py-2 text-[14px] font-semibold text-[#0B1220] hover:text-[#0A54E1] transition-colors"

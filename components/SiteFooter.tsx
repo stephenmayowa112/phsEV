@@ -113,8 +113,8 @@ export default function SiteFooter() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#0A54E1] shrink-0" />
-                <a href="tel:+2348007473637" className="py-0.5 hover:text-[#0A54E1] transition-colors">
-                  +234 800 747 3637
+                <a href="tel:+2348147982690" className="py-0.5 hover:text-[#0A54E1] transition-colors">
+                  +234 814 798 2690
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

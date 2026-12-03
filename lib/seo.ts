@@ -42,7 +42,7 @@ export function getLocalBusinessSchema() {
     description:
       'Official Nigerian distributor of Blaupunkt AC home wallboxes, commercial DC fast chargers, portable EV chargers, and JuiceBox LiFePO4 portable power stations.',
     url: SITE_URL,
-    telephone: '+234-800-747-3637',
+    telephone: '+234 814 798 2690',
     email: 'enquiries@phsenergy.ng',
     areaServed: ['Lagos', 'Abuja', 'Port Harcourt', 'Ibadan', 'Nigeria'],
     address: {

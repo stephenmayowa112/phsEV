@@ -496,7 +496,7 @@ We welcome contributions to the Knowledge Centre:
 Official Blaupunkt EV Distributor in Nigeria
 
 **Email:** enquiries@phsenergy.ng  
-**Phone:** +234-800-PHS-ENRG (+234-800-747-3637)  
+**Phone:** +234 814 798 2690  
 **WhatsApp:** [Contact via website]
 
 **Service Areas:**

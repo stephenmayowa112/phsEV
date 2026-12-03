@@ -151,12 +151,12 @@ export default function SiteHeader() {
                   Request a Quote
                 </Link>
                 <a
-                  href="tel:+2348007473637"
+                  href="tel:+2348147982690"
                   onClick={() => setMobileOpen(false)}
                   className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D4DCE9] text-[#0B1220] hover:border-[#0A54E1] text-[14px] font-semibold px-6 transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[#0A54E1]" />
-                  +234 800 747 3637
+                  +234 814 798 2690
                 </a>
               </div>
             </div>

@@ -69,8 +69,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   <Phone className="w-4 h-4 text-[#0A54E1] mt-1 shrink-0" />
                   <div>
                     <p className="font-semibold text-[#0B1220]">Sales &amp; Surveys</p>
-                    <a href="tel:+2348007473637" className="hover:text-[#0A54E1]">
-                      +234 800 747 3637
+                    <a href="tel:+2348147982690" className="hover:text-[#0A54E1]">
+                      +234 814 798 2690
                     </a>
                   </div>
                 </li>
@@ -101,7 +101,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               </ul>
 
               <a
-                href="https://wa.me/2348007473637?text=Hello%20PHS%20Energy%2C%20I%20would%20like%20to%20enquire%20about%20Blaupunkt%20EV%20chargers%20in%20Nigeria."
+                href="https://wa.me/2348147982690?text=Hello%20PHS%20Energy%2C%20I%20would%20like%20to%20enquire%20about%20Blaupunkt%20EV%20chargers%20in%20Nigeria."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1220] hover:bg-[#0A54E1] text-white text-[13px] font-semibold py-3.5 px-6 transition-colors"
