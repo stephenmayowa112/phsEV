@@ -120,10 +120,10 @@ export default function SiteFooter() {
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#0A54E1] shrink-0" />
                 <a
-                  href="mailto:decompresshub@gmail.com"
+                  href="mailto:enquiries@phsenergy.ng"
                   className="py-0.5 hover:text-[#0A54E1] transition-colors break-all"
                 >
-                  decompresshub@gmail.com
+                  enquiries@phsenergy.ng
                 </a>
               </li>
             </ul>

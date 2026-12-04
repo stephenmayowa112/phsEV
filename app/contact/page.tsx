@@ -78,8 +78,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   <Mail className="w-4 h-4 text-[#0A54E1] mt-1 shrink-0" />
                   <div>
                     <p className="font-semibold text-[#0B1220]">Email</p>
-                    <a href="mailto:decompresshub@gmail.com" className="hover:text-[#0A54E1]">
-                      decompresshub@gmail.com
+                    <a href="mailto:enquiries@phsenergy.ng" className="hover:text-[#0A54E1]">
+                      enquiries@phsenergy.ng
                     </a>
                   </div>
                 </li>

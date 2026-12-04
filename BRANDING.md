@@ -337,7 +337,7 @@ phsEV/
 For brand assets, usage questions, or partnership inquiries:
 
 **PHS Energy**  
-Email: decompresshub@gmail.com  
+Email: enquiries@phsenergy.ng  
 Website: https://phsenergy.ng
 
 ---
