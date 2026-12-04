@@ -495,7 +495,7 @@ We welcome contributions to the Knowledge Centre:
 **PHS Energy**  
 Official Blaupunkt EV Distributor in Nigeria
 
-**Email:** enquiries@phsenergy.ng  
+**Email:** decompresshub@gmail.com  
 **Phone:** +234 814 798 2690  
 **WhatsApp:** [Contact via website]
 
